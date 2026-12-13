@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- EDIT: page title + link preview text -->
+  <title>John Doe</title>
+  <meta name="description" content="John Doe — Product Designer at Example Co.">
+  <meta name="theme-color" content="#14161a">
+  <style>
+    /* ===== EDIT: colours ===== */
+    :root {
+      --bg: #f4f2ee;
+      --card: #ffffff;
+      --text: #17181b;
+      --muted: #6b6e76;
+      --accent: #1f3a5f;      /* main button + avatar colour */
+      --accent-text: #ffffff;
+      --line: #e6e3dd;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f1013;
+        --card: #17191d;
+        --text: #f1f1f2;
+        --muted: #9a9ca3;
+        --accent: #c9a96e;
+        --accent-text: #17181b;
+        --line: #26282d;
+      }
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .card {
+      width: 100%;
+      max-width: 380px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 36px 24px 24px;
+      text-align: center;
+      box-shadow: 0 10px 40px rgba(0,0,0,.06);
+    }
+    .avatar {
+      width: 96px; height: 96px;
+      margin: 0 auto 18px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: var(--accent-text);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 34px; font-weight: 600; letter-spacing: 1px;
+      overflow: hidden;
+    }
+    .avatar img { width: 100%; height: 100%; object-fit: cover; }
+    h1 { font-size: 26px; font-weight: 650; letter-spacing: -0.3px; }
+    .role { margin-top: 6px; color: var(--muted); font-size: 15px; }
+    .bio { margin-top: 14px; font-size: 14.5px; line-height: 1.5; color: var(--muted); }
+
+    .save {
+      display: block;
+      margin: 24px 0 12px;
+      padding: 15px;
+      border-radius: 14px;
+      background: var(--accent);
+      color: var(--accent-text);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 16px;
+    }
+    .save:active { transform: scale(.98); }
+
+    .links { list-style: none; display: grid; gap: 8px; }
+    .links a {
+      display: flex; align-items: center; gap: 12px;
+      padding: 13px 16px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      color: var(--text);
+      text-decoration: none;
+      font-size: 15px;
+      text-align: left;
+    }
+    .links a:active { background: var(--line); }
+    .links svg { width: 20px; height: 20px; flex-shrink: 0; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .links .label { flex: 1; }
+    .links .value { color: var(--muted); font-size: 13.5px; }
+
+    footer { margin-top: 20px; font-size: 12px; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <main class="card">
+
+    <!-- EDIT: initials, or swap for a photo: <img src="photo.jpg" alt="John Doe"> -->
+    <div class="avatar">JD</div>
+
+    <!-- EDIT: name, role, short bio (delete the bio line if not wanted) -->
+    <h1>John Doe</h1>
+    <p class="role">Product Designer · Example Co.</p>
+    <p class="bio">Designing calm, useful things. Based in Hong Kong.</p>
+
+    <!-- Downloads contact.vcf → phone offers "Add to Contacts" -->
+    <a class="save" href="contact.vcf" download="John-Doe.vcf">Save contact</a>
+
+    <!-- EDIT: links. Delete any <li> you don't need, copy one to add more. -->
+    <ul class="links">
+      <li><a href="tel:+85212345678">
+        <svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
+        <span class="label">Call</span><span class="value">+852 1234 5678</span>
+      </a></li>
+      <li><a href="mailto:john@example.com">
+        <svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+        <span class="label">Email</span><span class="value">john@example.com</span>
+      </a></li>
+      <li><a href="https://example.com" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        <span class="label">Website</span><span class="value">example.com</span>
+      </a></li>
+      <li><a href="https://www.linkedin.com/in/johndoe" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+        <span class="label">LinkedIn</span><span class="value">/in/johndoe</span>
+      </a></li>
+      <li><a href="https://github.com/johndoe" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.9a3.4 3.4 0 0 0-.9-2.6c3.1-.4 6.4-1.5 6.4-7a5.4 5.4 0 0 0-1.5-3.7 5 5 0 0 0-.1-3.8s-1.2-.3-3.9 1.5a13.4 13.4 0 0 0-7 0C6.3 1.7 5.1 2 5.1 2a5 5 0 0 0-.1 3.8A5.4 5.4 0 0 0 3.5 9.5c0 5.4 3.3 6.6 6.4 7a3.4 3.4 0 0 0-.9 2.6V22"/></svg>
+        <span class="label">GitHub</span><span class="value">@johndoe</span>
+      </a></li>
+    </ul>
+
+    <footer>Tap “Save contact” to add me to your phone.</footer>
+  </main>
+</body>
+</html>
